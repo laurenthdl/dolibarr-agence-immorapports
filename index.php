@@ -9,7 +9,7 @@ if ($action === 'delete' && $id > 0) {
     if ($object->fetch($id) > 0) { $object->delete($user); setEventMessages('Supprime', null, 'mesgs'); }
     header("Location: " . $_SERVER["PHP_SELF"]); exit;
 }
-llyHeader('', 'Rapports');
+llxHeader('', 'Rapports');
 print load_fiche_titre('Rapports', '', 'company.png');
 print '<div class="tabsAction"><a class="butAction" href="card.php?action=create">Nouveau</a></div><br>';
 $sql = "SELECT rowid, ref, label, description, status FROM " . $db->prefix() . "immo_rapport_kpi ORDER BY datec DESC";
